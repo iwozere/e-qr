@@ -1,0 +1,1 @@
+cd packages/web; npm run dev

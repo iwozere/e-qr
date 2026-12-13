@@ -113,6 +113,22 @@ describe('QRCodeResultView', () => {
     expect(screen.getByText((content) => content.includes('Hello'))).toBeInTheDocument();
   });
 
+  it('should encode spaces in email links as %20', () => {
+    const result: EmailQRCodeResult = {
+      type: QRCodeType.EMAIL,
+      raw: 'mailto:test@example.com?subject=1%20%2B%201',
+      email: 'test@example.com',
+      subject: '1 + 1',
+      location: mockLocation,
+    };
+
+    render(<QRCodeResultView result={result} />);
+    expect(screen.getByText('test@example.com')).toHaveAttribute(
+      'href',
+      'mailto:test@example.com?subject=1%20%2B%201',
+    );
+  });
+
   it('should render WiFi QR code with password masked by default', () => {
     const result: WifiQRCodeResult = {
       type: QRCodeType.WIFI,

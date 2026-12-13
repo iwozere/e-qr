@@ -227,7 +227,8 @@ function renderEmail(result: EmailQRCodeResult) {
   const params = new URLSearchParams();
   if (result.subject) params.set('subject', result.subject);
   if (result.body) params.set('body', result.body);
-  const query = params.toString();
+  // Mail apps show "+" literally, so spaces must be %20
+  const query = params.toString().replace(/\+/g, '%20');
   const mailtoUrl = `mailto:${result.email}${query ? `?${query}` : ''}`;
   return (
     <Box>

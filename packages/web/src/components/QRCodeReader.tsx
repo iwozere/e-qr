@@ -181,10 +181,10 @@ export function QRCodeReaderView() {
           <Typography variant="h6" gutterBottom>
             Drop an image here
           </Typography>
-          <Typography variant="body2" color="text.secondary" gutterBottom>
+          <Typography variant="body2" color="textSecondary" gutterBottom>
             or click to browse
           </Typography>
-          <Typography variant="caption" color="text.secondary" display="block" sx={{ mb: 2 }}>
+          <Typography variant="caption" color="textSecondary" sx={{ display: 'block', mb: 2 }}>
             You can also paste an image from clipboard (Ctrl+V / Cmd+V)
           </Typography>
           <Button
@@ -219,7 +219,7 @@ export function QRCodeReaderView() {
           />
 
           {!isCameraActive && !cameraError && (
-            <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+            <Typography variant="body2" color="textSecondary" sx={{ mb: 2 }}>
               Point your camera at a QR code. Scanning stops automatically on detection.
             </Typography>
           )}

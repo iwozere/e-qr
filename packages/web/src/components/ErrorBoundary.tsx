@@ -25,7 +25,7 @@ export class ErrorBoundary extends Component<Props, State> {
       return (
         <Box sx={{ p: 4 }}>
           <Alert severity="error">
-            <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
+            <Typography variant="subtitle1" sx={{ fontWeight: 'bold' }} gutterBottom>
               Something went wrong
             </Typography>
             <Typography variant="body2">{this.state.error.message}</Typography>

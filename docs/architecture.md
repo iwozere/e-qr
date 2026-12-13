@@ -40,7 +40,7 @@ Parser precedence order (most specific first):
 
 ### `@qr/web`
 
-React 18 SPA built with Vite. Uses Material UI v5. References `@qr/core` via a local file path.
+React 19 SPA built with Vite. Uses Material UI v9. References `@qr/core` via a local file path.
 
 | File | Responsibility |
 |---|---|
@@ -80,15 +80,14 @@ User fills form fields
 |---|---|---|
 | `jsqr` | ^1.4.0 | QR code decoding from ImageData |
 | `qrcode` | ^1.5.4 | QR code image generation |
-| `react` | ^18.3.1 | UI framework |
-| `@mui/material` | ^5.17.1 | Component library |
-| `vite` | ^5.0.8 | Dev server and bundler |
-| `vitest` | ^1.6.1 | Web package tests |
-| `jest` + `ts-jest` | ^29.7.0 | Core package tests |
+| `react` | ^19.3.1 | UI framework |
+| `@mui/material` | ^9.6.0 | Component library |
+| `vite` | ^8.4.2 | Dev server and bundler |
+| `vitest` | ^5.1.2 | Core and web package tests |
 
 ## Test Strategy
 
-- `@qr/core` uses Jest with `jest-environment-jsdom`; tests cover all parser types and generator output
+- `@qr/core` uses Vitest with `jsdom` and coverage thresholds; tests cover all parser types and generator output
 - `@qr/web` uses Vitest; one component test file exists (`QRCodeResult.test.tsx`)
 - Generator tests mock the `qrcode` library; parser tests run against real parsing logic
 

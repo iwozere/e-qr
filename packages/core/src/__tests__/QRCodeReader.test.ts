@@ -1,4 +1,4 @@
-import { describe, it, expect, jest, beforeEach } from '@jest/globals';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { QRCodeReader } from '../index';
 import { QRCodeType } from '../types';
 
@@ -57,7 +57,7 @@ describe('QRCodeReader', () => {
     it('should throw error when canvas context is not available', () => {
       const canvas = document.createElement('canvas');
       // Mock getContext to return null
-      jest.spyOn(canvas, 'getContext').mockReturnValue(null);
+      vi.spyOn(canvas, 'getContext').mockReturnValue(null);
       
       expect(() => {
         QRCodeReader.decodeFromCanvas(canvas);
@@ -68,11 +68,11 @@ describe('QRCodeReader', () => {
   describe('decodeFromFile', () => {
     beforeEach(() => {
       Object.defineProperty(URL, 'createObjectURL', {
-        value: jest.fn().mockReturnValue('mock-url'),
+        value: vi.fn().mockReturnValue('mock-url'),
         configurable: true,
       });
       Object.defineProperty(URL, 'revokeObjectURL', {
-        value: jest.fn(),
+        value: vi.fn(),
         configurable: true,
       });
     });

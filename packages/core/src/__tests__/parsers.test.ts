@@ -1,4 +1,4 @@
-import { describe, it, expect } from '@jest/globals';
+import { describe, it, expect } from 'vitest';
 import { QRCodeParser } from '../parsers';
 import { QRCodeType, URLQRCodeResult, PhoneQRCodeResult, VCardQRCodeResult, GeoQRCodeResult, EmailQRCodeResult, WifiQRCodeResult, VCalendarQRCodeResult, TextQRCodeResult } from '../types';
 

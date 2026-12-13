@@ -1,21 +1,18 @@
-import { describe, it, expect, jest, beforeEach } from '@jest/globals';
+import { describe, it, expect, vi, beforeEach, type Mock } from 'vitest';
 import { QRCodeGenerator } from '../generator';
-import type { QRCodeToDataURLOptions } from 'qrcode';
+import QRCode, { type QRCodeToDataURLOptions } from 'qrcode';
 
 // Mock QRCode library
-jest.mock('qrcode', () => ({
-  toDataURL: jest.fn()
+vi.mock('qrcode', () => ({
+  default: { toDataURL: vi.fn() },
 }));
 
-interface QRCodeMock {
-  toDataURL: jest.Mock<(...args: any[]) => Promise<string>>;
-}
-
-let qrcode: QRCodeMock;
+const qrcode = {
+  toDataURL: QRCode.toDataURL as unknown as Mock<(...args: unknown[]) => Promise<string>>,
+};
 
 describe('QRCodeGenerator', () => {
   beforeEach(() => {
-    qrcode = require('qrcode');
     qrcode.toDataURL.mockReset();
     qrcode.toDataURL.mockResolvedValue('mock-data-url');
   });

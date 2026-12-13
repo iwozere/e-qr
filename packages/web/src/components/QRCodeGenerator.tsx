@@ -363,13 +363,13 @@ export function QRCodeGeneratorView() {
         <TabPanel value={state.activeTab} index={5}>
           <TextField
             fullWidth label="Latitude" margin="normal" type="number"
-            inputProps={{ step: 'any', min: -90, max: 90 }}
+            slotProps={{ htmlInput: { step: 'any', min: -90, max: 90 } }}
             helperText="-90 to 90"
             value={state.latitude} onChange={e => patch({ latitude: e.target.value })}
           />
           <TextField
             fullWidth label="Longitude" margin="normal" type="number"
-            inputProps={{ step: 'any', min: -180, max: 180 }}
+            slotProps={{ htmlInput: { step: 'any', min: -180, max: 180 } }}
             helperText="-180 to 180"
             value={state.longitude} onChange={e => patch({ longitude: e.target.value })}
           />
@@ -442,10 +442,10 @@ export function QRCodeGeneratorView() {
           <TextField fullWidth label="Location" margin="normal"
             value={state.eventLocation} onChange={e => patch({ eventLocation: e.target.value })} />
           <TextField fullWidth label="Start Time" margin="normal" type="datetime-local"
-            InputLabelProps={{ shrink: true }}
+            slotProps={{ inputLabel: { shrink: true } }}
             value={state.eventStart} onChange={e => patch({ eventStart: e.target.value })} />
           <TextField fullWidth label="End Time" margin="normal" type="datetime-local"
-            InputLabelProps={{ shrink: true }}
+            slotProps={{ inputLabel: { shrink: true } }}
             value={state.eventEnd} onChange={e => patch({ eventEnd: e.target.value })} />
           <TextField fullWidth label="Event URL" margin="normal"
             value={state.eventUrl} onChange={e => patch({ eventUrl: e.target.value })} />
@@ -473,7 +473,7 @@ export function QRCodeGeneratorView() {
             >
               <TextField
                 label="Size (px)" type="number" size="small"
-                inputProps={{ min: 64, max: 1024, step: 32 }}
+                slotProps={{ htmlInput: { min: 64, max: 1024, step: 32 } }}
                 sx={{ width: 140 }}
                 value={state.qrWidth}
                 onChange={e => patch({ qrWidth: Math.max(64, parseInt(e.target.value) || 256) })}

@@ -16,6 +16,7 @@ import {
   Collapse,
 } from '@mui/material';
 import { QRCodeGenerator } from '@qr/core';
+import { toICalUtc } from '../icalDate';
 import { TabPanel } from './TabPanel';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
@@ -127,12 +128,6 @@ function escapeWifiField(value: string): string {
 // Prevent property injection via newlines in vCard / iCal field values
 function escVCard(value: string): string {
   return value.replace(/\r?\n|\r/g, ' ');
-}
-
-// Convert datetime-local value ("YYYY-MM-DDTHH:mm" or "…:ss") to iCalendar
-// "YYYYMMDDTHHMMSS" (15 chars), padding missing seconds with zeros.
-function toICalDateTime(localDt: string): string {
-  return localDt.replace(/[-:]/g, '').padEnd(15, '0');
 }
 
 // ── Component ─────────────────────────────────────────────────────────────────
@@ -256,8 +251,8 @@ export function QRCodeGeneratorView() {
             `SUMMARY:${escVCard(state.eventSummary)}`,
             state.eventDescription ? `DESCRIPTION:${escVCard(state.eventDescription)}` : null,
             state.eventLocation    ? `LOCATION:${escVCard(state.eventLocation)}`        : null,
-            state.eventStart       ? `DTSTART:${toICalDateTime(state.eventStart)}Z`     : null,
-            state.eventEnd         ? `DTEND:${toICalDateTime(state.eventEnd)}Z`         : null,
+            state.eventStart       ? `DTSTART:${toICalUtc(state.eventStart)}`           : null,
+            state.eventEnd         ? `DTEND:${toICalUtc(state.eventEnd)}`               : null,
             state.eventUrl         ? `URL:${escVCard(state.eventUrl)}`                  : null,
             'END:VEVENT',
           ].filter(Boolean).join('\n');

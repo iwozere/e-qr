@@ -167,4 +167,4 @@ Each decoded field (URL, phone, email) should have a copy button. This is a comm
 
 ## 13. Implement the desktop and mobile packages
 
-The README and README describe Electron (desktop) and Capacitor (mobile) packages. Completing these would deliver the stated cross-platform vision. The `@qr/core` library is already platform-agnostic at the parsing layer (see item 9 for the one DOM coupling to resolve first).
+Only the web app exists today. Electron (desktop) and Capacitor (mobile) packages would make the tool cross-platform. The `@qr/core` library is already platform-agnostic at the parsing layer (see item 9 for the one DOM coupling to resolve first).

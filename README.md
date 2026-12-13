@@ -1,13 +1,14 @@
-# QR Code Reader
+# QR Code Tool
 
-A cross-platform QR code reader application that works on web, desktop, and mobile platforms.
+A web application that generates and reads QR codes. Codes can be read from an
+image file, the clipboard or the camera.
 
 ## Project Structure
 
-- `packages/core`: Shared QR code functionality library
-- `packages/web`: Web UI application
-- `packages/desktop`: Electron desktop application
-- `packages/mobile`: Mobile application (Android/iOS)
+- `packages/core`: Shared QR code library (reading, parsing, generation)
+- `packages/web`: Web application
+
+See [docs](./docs/README.md) for the architecture.
 
 ## Getting Started
 
@@ -16,32 +17,21 @@ A cross-platform QR code reader application that works on web, desktop, and mobi
 npm install
 ```
 
-2. Start development servers:
+2. Build the core library, which the web app depends on:
 ```bash
-# Start all applications
-npm run dev
+npm run build --workspace=packages/core
+```
 
-# Start specific application
+3. Start the web app at http://localhost:3000:
+```bash
 npm run dev --workspace=packages/web
-npm run dev --workspace=packages/desktop
 ```
 
-3. Build all packages:
-```bash
-npm run build
-```
-
-## Development
-
-- Web UI: http://localhost:3000
-- Desktop: Electron app will launch automatically
-- Mobile: TBD
+Run `npm run build` to build everything and `npm test` to run all tests.
 
 ## Technologies Used
 
 - TypeScript
-- React
-- Vite
-- Electron
-- Capacitor (for mobile)
-- jsQR (for QR code detection) 
+- React and Material UI
+- Vite and Vitest
+- jsQR (reading) and qrcode (generation)

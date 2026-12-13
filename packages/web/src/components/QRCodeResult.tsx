@@ -16,6 +16,7 @@ import {
   QRCodeType,
   URLQRCodeResult,
   PhoneQRCodeResult,
+  SmsQRCodeResult,
   VCardQRCodeResult,
   GeoQRCodeResult,
   TextQRCodeResult,
@@ -132,6 +133,19 @@ function renderPhone(result: PhoneQRCodeResult) {
     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
       <Link href={`tel:${result.phone}`}>{result.phone}</Link>
       <CopyButton text={result.phone} />
+    </Box>
+  );
+}
+
+function renderSms(result: SmsQRCodeResult) {
+  const query = result.message ? `?body=${encodeURIComponent(result.message)}` : '';
+  return (
+    <Box>
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1 }}>
+        <Link href={`sms:${result.phone}${query}`}>{result.phone}</Link>
+        <CopyButton text={result.phone} />
+      </Box>
+      {result.message && <Typography>Message: {result.message}</Typography>}
     </Box>
   );
 }
@@ -284,6 +298,7 @@ export function QRCodeResultView({ result }: QRCodeResultProps) {
     switch (result.type) {
       case QRCodeType.URL:       return renderURL(result);
       case QRCodeType.PHONE:     return renderPhone(result);
+      case QRCodeType.SMS:       return renderSms(result);
       case QRCodeType.VCARD:     return renderVCard(result);
       case QRCodeType.GEO:       return renderGeo(result);
       case QRCodeType.EMAIL:     return renderEmail(result);

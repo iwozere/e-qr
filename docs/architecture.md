@@ -26,17 +26,18 @@ Pure TypeScript library. No framework dependency. Contains three modules:
 | `generator.ts` | `QRCodeGenerator` — produces QR data URLs via the `qrcode` library |
 | `index.ts` | `QRCodeReader` — decodes images via jsQR; re-exports everything |
 
-**Supported QR code types:** URL, PHONE, EMAIL, GEO, WIFI, VCARD, VCALENDAR, TEXT
+**Supported QR code types:** URL, PHONE, SMS, EMAIL, GEO, WIFI, VCARD, VCALENDAR, TEXT
 
 Parser precedence order (most specific first):
 1. VCARD (`BEGIN:VCARD`)
 2. VCALENDAR (`BEGIN:VEVENT`)
 3. WIFI (`WIFI:`)
 4. PHONE (`tel:`)
-5. EMAIL (`mailto:`)
-6. GEO (`geo:`)
-7. URL (via `new URL()`)
-8. TEXT (fallback)
+5. SMS (`sms:`, `SMSTO:`)
+6. EMAIL (`mailto:`)
+7. GEO (`geo:`)
+8. URL (via `new URL()`)
+9. TEXT (fallback)
 
 ### `@qr/web`
 
@@ -88,9 +89,5 @@ User fills form fields
 ## Test Strategy
 
 - `@qr/core` uses Vitest with `jsdom` and coverage thresholds; tests cover all parser types and generator output
-- `@qr/web` uses Vitest; one component test file exists (`QRCodeResult.test.tsx`)
+- `@qr/web` uses Vitest for the result view and the event date conversion
 - Generator tests mock the `qrcode` library; parser tests run against real parsing logic
-
-## Known Gaps (README vs reality)
-
-The README mentions `packages/desktop` (Electron) and `packages/mobile` (Capacitor) but neither exists in the repository. These are planned platforms that have not been implemented.

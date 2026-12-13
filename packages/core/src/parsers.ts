@@ -3,6 +3,7 @@ import {
   QRCodeType,
   URLQRCodeResult,
   PhoneQRCodeResult,
+  SmsQRCodeResult,
   VCardQRCodeResult,
   GeoQRCodeResult,
   TextQRCodeResult,
@@ -24,6 +25,8 @@ export class QRCodeParser {
       return this.parseWifi(raw, location);
     } else if (this.isPhone(raw)) {
       return this.parsePhone(raw, location);
+    } else if (this.isSms(raw)) {
+      return this.parseSms(raw, location);
     } else if (this.isEmail(raw)) {
       return this.parseEmail(raw, location);
     } else if (this.isGeo(raw)) {
@@ -36,7 +39,7 @@ export class QRCodeParser {
   }
 
   private static isURL(text: string): boolean {
-    if (text.startsWith('tel:') || text.startsWith('mailto:') || 
+    if (text.startsWith('tel:') || this.isSms(text) || text.startsWith('mailto:') || 
         text.startsWith('geo:') || text.startsWith('WIFI:') ||
         text.includes('BEGIN:VCARD') || text.includes('BEGIN:VEVENT')) {
       return false;
@@ -51,6 +54,10 @@ export class QRCodeParser {
 
   private static isPhone(text: string): boolean {
     return text.startsWith('tel:');
+  }
+
+  private static isSms(text: string): boolean {
+    return /^sms(to)?:/i.test(text);
   }
 
   private static isVCard(text: string): boolean {
@@ -87,6 +94,21 @@ export class QRCodeParser {
       type: QRCodeType.PHONE,
       raw,
       phone: raw.replace('tel:', ''),
+      location
+    };
+  }
+
+  // Handles both "sms:NUMBER?body=MESSAGE" and "SMSTO:NUMBER:MESSAGE"
+  private static parseSms(raw: string, location: QRCodeLocation): SmsQRCodeResult {
+    const content = raw.substring(raw.indexOf(':') + 1);
+    const [, phone, separator, rest] = content.match(/^([^?:]*)([?:]?)([\s\S]*)$/)!;
+    const message = separator === '?' ? new URLSearchParams(rest).get('body') : rest;
+
+    return {
+      type: QRCodeType.SMS,
+      raw,
+      phone,
+      message: message || undefined,
       location
     };
   }
@@ -179,13 +201,11 @@ export class QRCodeParser {
   }
 
   private static parseWifi(raw: string, location: QRCodeLocation): WifiQRCodeResult {
-    const parts = raw.substring(5).split(';'); // Remove 'WIFI:' prefix
     const params: Record<string, string> = {};
-    
-    for (const part of parts) {
-      const [key, ...valueParts] = part.split(':');
-      if (!key || valueParts.length === 0) continue;
-      params[key] = valueParts.join(':').replace(/;$/, ''); // Remove trailing semicolon
+
+    // Fields are KEY:value; pairs in which a backslash escapes the next character
+    for (const [, key, value] of raw.substring(5).matchAll(/([^:;]+):((?:\\.|[^;\\])*)/g)) {
+      params[key] = value.replace(/\\(.)/g, '$1');
     }
 
     return {

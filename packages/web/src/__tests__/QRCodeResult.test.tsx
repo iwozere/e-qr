@@ -1,7 +1,7 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, it, expect } from 'vitest';
 import { QRCodeResultView } from '../components/QRCodeResult';
-import { QRCodeType, URLQRCodeResult, PhoneQRCodeResult, VCardQRCodeResult, GeoQRCodeResult, EmailQRCodeResult, WifiQRCodeResult, VCalendarQRCodeResult, TextQRCodeResult } from '@qr/core';
+import { QRCodeType, URLQRCodeResult, PhoneQRCodeResult, SmsQRCodeResult, VCardQRCodeResult, GeoQRCodeResult, EmailQRCodeResult, WifiQRCodeResult, VCalendarQRCodeResult, TextQRCodeResult } from '@qr/core';
 
 const mockLocation = {
   topLeftCorner: { x: 0, y: 0 },
@@ -35,6 +35,21 @@ describe('QRCodeResultView', () => {
     render(<QRCodeResultView result={result} />);
     expect(screen.getByText('PHONE')).toBeInTheDocument();
     expect(screen.getByText('+1234567890')).toBeInTheDocument();
+  });
+
+  it('should render SMS QR code', () => {
+    const result: SmsQRCodeResult = {
+      type: QRCodeType.SMS,
+      raw: 'sms:+4179?body=Hi%20%26%20bye',
+      phone: '+4179',
+      message: 'Hi & bye',
+      location: mockLocation,
+    };
+
+    render(<QRCodeResultView result={result} />);
+    expect(screen.getByText('SMS')).toBeInTheDocument();
+    expect(screen.getByText('+4179')).toHaveAttribute('href', 'sms:+4179?body=Hi%20%26%20bye');
+    expect(screen.getByText('Message: Hi & bye')).toBeInTheDocument();
   });
 
   it('should render vCard QR code', () => {

@@ -14,6 +14,7 @@ export interface BaseQRCodeResult {
 export enum QRCodeType {
   URL = 'URL',
   PHONE = 'PHONE',
+  SMS = 'SMS',
   VCARD = 'VCARD',
   GEO = 'GEO',
   TEXT = 'TEXT',
@@ -30,6 +31,12 @@ export interface URLQRCodeResult extends BaseQRCodeResult {
 export interface PhoneQRCodeResult extends BaseQRCodeResult {
   type: QRCodeType.PHONE;
   phone: string;
+}
+
+export interface SmsQRCodeResult extends BaseQRCodeResult {
+  type: QRCodeType.SMS;
+  phone: string;
+  message?: string;
 }
 
 export interface VCardQRCodeResult extends BaseQRCodeResult {
@@ -84,6 +91,7 @@ export interface VCalendarQRCodeResult extends BaseQRCodeResult {
 export type QRCodeResult = 
   | URLQRCodeResult 
   | PhoneQRCodeResult 
+  | SmsQRCodeResult 
   | VCardQRCodeResult 
   | GeoQRCodeResult 
   | TextQRCodeResult 
